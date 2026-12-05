@@ -40,12 +40,12 @@ def show(title, dense_scores, sparse_scores, sparse_name):
     print("=" * 60)
     dense_ranking = ranking_from_scores(dense_scores)
     sparse_ranking = ranking_from_scores(sparse_scores)
-    print("Dense ranking:  %s" % dense_ranking)
-    print("%s ranking: %s" % (sparse_name, sparse_ranking))
-    print("RRF ranking:    %s" % [doc for doc, _ in rank_fusion([dense_ranking, sparse_ranking])])
+    print(f"Dense ranking:  {dense_ranking}")
+    print(f"{sparse_name} ranking: {sparse_ranking}")
+    print(f"RRF ranking:    {[doc for doc, _ in rank_fusion([dense_ranking, sparse_ranking])]}")
     print("Score fusion ranking (0.7 dense + 0.3 sparse):")
     for doc, score in score_fusion_ranking(dense_scores, sparse_scores):
-        print("  %s: %.3f" % (doc, score))
+        print(f"  {doc}: {score:.3f}")
     print()
 
 
@@ -63,7 +63,7 @@ def main():
         doc: sum(BM25_VECTORS[doc].get(term, 0.0) for term in ("forgot", "login"))
         for doc in DOCS
     }
-    print("Query B BM25 scores (all zero, no shared words): %s" % bm25_b)
+    print(f"Query B BM25 scores (all zero, no shared words): {bm25_b}")
     splade_b = {
         doc: dot_product(QUERY_B_VECTOR, SPLADE_VECTORS[doc]) for doc in DOCS
     }
