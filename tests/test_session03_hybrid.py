@@ -125,7 +125,7 @@ def test_average_precision_and_map_query_a():
 def test_recall_at_k():
     # Ten relevant docs in total. Top 5 holds 4, top 10 holds 8.
     retrieved = ["R1", "R2", "X1", "R3", "R4", "X2", "R5", "R6", "R7", "R8"]
-    relevant = {"R%d" % i for i in range(1, 11)}
+    relevant = {f"R{i}" for i in range(1, 11)}
     assert recall_at_k(retrieved, relevant, 5) == pytest.approx(0.40)
     assert recall_at_k(retrieved, relevant, 10) == pytest.approx(0.80)
 
