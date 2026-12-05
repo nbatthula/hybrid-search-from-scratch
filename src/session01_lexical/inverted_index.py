@@ -27,8 +27,8 @@ def build_index(docs):
         counts = Counter(tokenize(text))
         for term, count in counts.items():
             index.setdefault(term, []).append((doc_id, count))
-    for term in index:
-        index[term].sort()
+    for term, postings in index.items():
+        postings.sort()
     return index
 
 
