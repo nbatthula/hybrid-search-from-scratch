@@ -13,7 +13,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from session02_dense.ann_toy import TOY_DOCS, QUERY_B, toy_ann_search
+from session02_dense.ann_toy import QUERY_B, TOY_DOCS, toy_ann_search
 from session02_dense.knn import brute_force_knn
 from session02_dense.similarity import cosine, dot, euclidean, norm
 
@@ -89,5 +89,5 @@ def test_toy_ann_returns_same_top2():
 def test_toy_ann_scores_match_exact():
     exact = dict(brute_force_knn(QUERY_B, TOY_DOCS, k=2))
     approx = dict(toy_ann_search(QUERY_B, k=2))
-    for label in exact:
-        assert approx[label] == pytest.approx(exact[label], abs=1e-9)
+    for label, value in exact.items():
+        assert approx[label] == pytest.approx(value, abs=1e-9)
