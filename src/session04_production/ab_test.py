@@ -17,7 +17,7 @@ def assign(user_id, seed="session04"):
     use even or odd. Change the seed to start a fresh test, so old
     assignments do not carry over.
     """
-    key = f"{seed}:{user_id}".encode("utf-8")
+    key = f"{seed}:{user_id}".encode()
     digest = hashlib.sha256(key).hexdigest()
     return "A" if int(digest[:8], 16) % 2 == 0 else "B"
 
