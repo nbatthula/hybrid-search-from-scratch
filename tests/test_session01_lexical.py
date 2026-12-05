@@ -6,10 +6,10 @@ pytest.approx with rel=0.02 allows the rounding used in the article.
 
 import pytest
 
+from session01_lexical import bm25 as bm25_mod
+from session01_lexical import tfidf as tfidf_mod
 from session01_lexical import tokenize
 from session01_lexical.inverted_index import build_index, lookup
-from session01_lexical import tfidf as tfidf_mod
-from session01_lexical import bm25 as bm25_mod
 
 DOCS = [
     "How to reset your password",
